@@ -1,0 +1,5 @@
+# Packages for the board.
+
+numpy
+opencv-python
+pycocotools    # only for bench.py, needed for accuracy

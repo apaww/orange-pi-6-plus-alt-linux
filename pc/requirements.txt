@@ -1,0 +1,22 @@
+# Packages the converter needs.
+# Python 3.10 is required, the CIX compiler only supports 3.10.
+
+ultralytics      # reads .pt files, exports ONNX
+onnx             # reads the ONNX graph
+opencv-python    # reads calibration pictures
+numpy
+pyyaml           # reads data.yaml
+
+
+# ---- not on pip, install by hand ----
+#
+# You also need the CIX compiler (CixBuilder). It is not a PyPI package, so it
+# cannot be listed above. Get CixBuilder-*.whl from the CIX NPU SDK release,
+# then install it:
+#
+#   pip install CixBuilder-6.1.3407.2-cp310-none-linux_x86_64.whl
+#
+# About 8 GB. Do NOT use --no-deps, it needs tensorflow even for ONNX models.
+# Without it there is no "cixbuild" command and convert.py cannot work.
+#
+# The board does not need this. It only needs the NPU drivers.
